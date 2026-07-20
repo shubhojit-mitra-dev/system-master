@@ -6,10 +6,12 @@ import { resolve } from 'node:path'
 export default defineConfig({
   plugins: [react()],
   build: {
+    outDir: 'dist',
     rollupOptions: {
       input: {
         popup: resolve(__dirname, 'index.html'),
         background: resolve(__dirname, 'src/background.ts'),
+        'content-script': resolve(__dirname, 'src/content/content-script.ts'),
       },
       output: {
         entryFileNames: 'assets/[name].js',
