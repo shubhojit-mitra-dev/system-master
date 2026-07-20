@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "System Master",
+  "description": "Chrome extension boilerplate built with React + Vite + TypeScript.",
+  "version": "0.0.0",
+  "action": {
+    "default_title": "System Master",
+    "default_popup": "index.html"
+  },
+  "background": {
+    "service_worker": "assets/background.js",
+    "type": "module"
+  }
+}
