@@ -1,14 +1,41 @@
 {
   "manifest_version": 3,
   "name": "System Master",
-  "description": "Chrome extension boilerplate built with React + Vite + TypeScript.",
-  "version": "0.0.0",
+  "description": "AI-powered system design interview coach for Eraser.io",
+  "version": "1.0.0",
   "action": {
     "default_title": "System Master",
-    "default_popup": "index.html"
+    "default_popup": "index.html",
+    "default_icon": {
+      "16": "favicon.svg",
+      "48": "favicon.svg",
+      "128": "favicon.svg"
+    }
   },
   "background": {
     "service_worker": "assets/background.js",
     "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.eraser.io/*",
+    "https://*.eraser.app/*",
+    "https://openrouter.ai/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://*.eraser.io/*", "https://*.eraser.app/*"],
+      "js": ["assets/content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "favicon.svg",
+    "48": "favicon.svg",
+    "128": "favicon.svg"
   }
 }
